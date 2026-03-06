@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+html {
+  scrollbar-gutter: stable;
+}
+
+@layer base {
+  /* ---- GLOBAL STATIC BACKGROUND ---- */
+  body {
+    background-image: url("/walls03.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  /* ---- GRAIN OVERLAY ---- */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.12;
+    mix-blend-mode: multiply;
+  }
+  :root {
+    --brutal-border: 4px;
+    --brutal-radius: 1rem; /* rounded-2xl equivalent */
+    --brutal-shadow-offset: 6px;
+    --brutal-shadow-color: #000000;
+
+    --bg-primary: #ffffff;
+    --text-primary: #000000;
+  }
+
+  .dark {
+    --brutal-shadow-color: #ffffff;
+
+    --bg-primary: #18181b; /* zinc-900 */
+    --text-primary: #ffffff;
+  }
+}
+
+@layer utilities {
+  .brutal-box {
+    border: var(--brutal-border) solid currentColor;
+    border-radius: var(--brutal-radius);
+    box-shadow: var(--brutal-shadow-offset)
+                var(--brutal-shadow-offset)
+                0
+                0
+                var(--brutal-shadow-color);
+    transition: all 150ms ease;
+  }
+
+  .brutal-press:hover {
+    transform: translate(
+      calc(var(--brutal-shadow-offset) / 3),
+      calc(var(--brutal-shadow-offset) / 3)
+    );
+    box-shadow: none;
+  }
+
+  .brutal-surface {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(2px);
+    color: var(--text-primary);
+  }
+
+  .dark .brutal-surface {
+    background: rgba(24, 24, 27, 0.85);
+  }
+
+  .brutal-sm {
+    --brutal-shadow-offset: 4px;
+  }
+
+  .brutal-lg {
+    --brutal-shadow-offset: 8px;
+  }
+}
+
+/* side scroll bar styling */
+@layer base {
+  /* Chromium-based browsers */
+  ::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--text-primary);
+    border: 3px solid var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #facc15; /* yellow accent */
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thick;
+    scrollbar-color: var(--text-primary) var(--bg-primary);
+  }
+}

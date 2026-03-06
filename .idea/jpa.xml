@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JpaBuddyIdeaProjectConfig">
+    <option name="newEntityIdStrategy" value="UUID" />
+  </component>
+  <component name="PersistenceUnitSettings">
+    <persistence-units>
+      <persistence-unit moduleName="auth-backend" name="Default">
+        <packages>
+          <package value="org.auth.auth_backend" />
+        </packages>
+      </persistence-unit>
+    </persistence-units>
+  </component>
+</project>

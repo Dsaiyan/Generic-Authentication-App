@@ -1,0 +1,6 @@
+Packages needed at the starting
+1-> CSS library = Tailwind
+2-> Component library = Shadcn
+3-> Routing = React Router
+4-> External Api call = Axios
+5-> Display messages = Toast library like Toastify, React Hot Toast

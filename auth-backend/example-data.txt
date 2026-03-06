@@ -1,0 +1,44 @@
+-- =======================
+-- ROLES
+-- =======================
+INSERT INTO roles (id, name, created_at, updated_at, is_deleted) VALUES
+                                                                     ('497dcba3-ecbf-4587-a2dd-5eb0665e6880', 'ROLE_USER', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, false),
+                                                                     ('50e14f43-dd4e-412f-864d-78943ea28d91', 'ROLE_ADMIN', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, false);
+
+-- =======================
+-- USERS
+-- =======================
+INSERT INTO users (
+    id,
+    email,
+    password,
+    first_name,
+    last_name,
+    gender,
+    provider,
+    created_at,
+    updated_at,
+    is_deleted
+) VALUES
+      (
+          '7edb3b2e-869c-485b-af70-76a934e0fcfd',
+          'admin@test.com',
+          '$2a$12$K0xeUtaXLtWADCwm92LNnuCHjQgfmhdvgs8datkrW4qNKZgTfWqUe', -- password: admin
+          'Admin', 'User', 'OTHER', 'LOCAL',
+          CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, false
+      ),
+      (
+          '67e32b59-3348-4dc3-9645-75c60b6f50cc',
+          'user@test.com',
+          '$2a$12$4KG.idCLtlUvGZi4mnLQ7eFcCq.s1WocDW37zDd.mQPWlRjm3QS5S', -- password: user
+          'Normal', 'User', 'OTHER', 'LOCAL',
+          CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, false
+      );
+
+-- =======================
+-- USER ↔ ROLE MAPPING
+-- =======================
+INSERT INTO user_roles (user_id, role_id) VALUES
+                                              ('7edb3b2e-869c-485b-af70-76a934e0fcfd', '497dcba3-ecbf-4587-a2dd-5eb0665e6880'),
+                                              ('7edb3b2e-869c-485b-af70-76a934e0fcfd', '50e14f43-dd4e-412f-864d-78943ea28d91'),
+                                              ('67e32b59-3348-4dc3-9645-75c60b6f50cc', '497dcba3-ecbf-4587-a2dd-5eb0665e6880');
